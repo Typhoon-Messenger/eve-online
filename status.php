@@ -1,4 +1,5 @@
 <?php
+//奥特金仙
 ini_set('default_socket_timeout', 3);
 $web = @file_get_contents("https://esi.evepc.163.com/latest/status/");
 if (!$web) {
