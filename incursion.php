@@ -3,12 +3,14 @@ require_once 'connect.php';
 $res_web = get_url('https://esi.evepc.163.com/latest/incursions/?datasource=serenity');
 if (!$res_web) {
     echo '网络错误';
+    mysqli_close($sqlconnect);
     exit;
 }
 $json = json_decode($res_web);
 $json_err = json_last_error();
 if ($json_err != JSON_ERROR_NONE) {
     echo 'json解析错误';
+    mysqli_close($sqlconnect);
     exit;
 }
 echo "<h1>EVE online萨沙入侵</h1><hr/>";
